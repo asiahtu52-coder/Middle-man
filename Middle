@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Middle Man Global" />
+  <title>Middle Man Global — Worldwide Sports & Passion Sponsorships</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    /* Clean styling for Google Translate dropdown */
+    .goog-te-banner-frame.skiptranslate { display: none !important; }
+    body { top: 0px !important; }
+    .goog-te-gadget-simple {
+      background-color: #020617 !important;
+      border: 1px solid #334155 !important;
+      padding: 4px 8px !important;
+      border-radius: 0.5rem !important;
+      font-size: 12px !important;
+      color: #e2e8f0 !important;
+    }
+    .goog-te-gadget-simple span { color: #e2e8f0 !important; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <nav class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-base shadow-md shadow-emerald-500/20">MM</div>
+        <div>
+          <span class="text-lg font-bold tracking-tight block leading-none">Middle Man <span class="text-emerald-400 text-xs font-normal">WORLDWIDE</span></span>
+          <span class="text-[10px] text-slate-400 uppercase tracking-widest">195 Countries &bull; All Currencies</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Multi-Language Widget (100+ Languages) -->
+        <div id="google_translate_element" class="inline-block"></div>
+
+        <!-- Global Currency Selector -->
+        <select id="globalCurrency" onchange="changeCurrency()" aria-label="Select Currency" class="bg-slate-950 border border-slate-700 text-emerald-400 font-semibold rounded-lg px-2.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+          <option value="USD">🇺🇸 USD ($)</option>
+          <option value="INR">🇮🇳 INR (₹)</option>
+          <option value="EUR">🇪🇺 EUR (€)</option>
+          <option value="GBP">🇬🇧 GBP (£)</option>
+          <option value="AED">🇦🇪 AED (د.إ)</option>
+          <option value="SGD">🇸🇬 SGD (S$)</option>
+          <option value="JPY">🇯🇵 JPY (¥)</option>
+          <option value="CAD">🇨🇦 CAD (C$)</option>
+          <option value="AUD">🇦🇺 AUD (A$)</option>
+          <option value="BRL">🇧🇷 BRL (R$)</option>
+          <option value="ZAR">🇿🇦 ZAR (R)</option>
+          <option value="SAR">🇸🇦 SAR (﷼)</option>
+          <option value="CHF">🇨🇭 CHF (Fr)</option>
+          <option value="CNY">🇨🇳 CNY (¥)</option>
+        </select>
+
+        <button onclick="switchTab('marketplace')" id="nav-marketplace" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition">Sponsorships</button>
+        <button onclick="switchTab('verify')" id="nav-verify" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 transition">Verify & List</button>
+        <button onclick="switchTab('contracts')" id="nav-contracts" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 transition">⚖️ Contracts</button>
+        <button onclick="switchTab('owner')" id="nav-owner" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-amber-500/15 text-amber-400 border border-amber-500/40 hover:bg-amber-500/25 transition">🔒 Owner</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-grow">
+
+    <!-- TAB 1: GLOBAL SPONSORSHIP MARKETPLACE -->
+    <section id="tab-marketplace">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4 bg-slate-900/60 border border-slate-800 p-4 rounded-xl">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold">Global Sports, Esports & Passion Sponsorship Network</h1>
+          <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Available worldwide across every continent. Verified athletes, creators & brands bound by <strong>10% escrow contracts</strong>.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full lg:w-auto">
+          <select id="filterRegion" onchange="renderDeals()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+            <option value="ALL">🌍 Worldwide (All Continents)</option>
+            <option value="India & South Asia">🇮🇳 India & South Asia</option>
+            <option value="North America">🇺🇸 North America</option>
+            <option value="Europe & UK">🇪🇺 Europe & UK</option>
+            <option value="Middle East">🇦🇪 Middle East (GCC)</option>
+            <option value="Asia-Pacific">🇸🇬 Asia-Pacific</option>
+            <option value="Latin America">🇧🇷 Latin America</option>
+            <option value="Africa">🇿🇦 Africa</option>
+          </select>
+          <select id="filterCategory" onchange="renderDeals()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+            <option value="ALL">🏆 All Passions & Sports</option>
+            <option value="Sports & Athletes">⚽ Sports & Athletes</option>
+            <option value="Esports & Gaming">🎮 Esports & Gaming</option>
+            <option value="Music & Arts">🎸 Music, Film & Arts</option>
+            <option value="Motorsports & Adventure">🏎️ Motorsports & Adventure</option>
+            <option value="Creators & Tech">🎥 Creators & Passion Projects</option>
+          </select>
+          <select id="filterRole" onchange="renderDeals()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+            <option value="ALL">Talent & Brands</option>
+            <option value="SEEKING_SPONSOR">Talent Seeking Sponsor</option>
+            <option value="OFFERING_SPONSORSHIP">Brand Offering Sponsorship</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dealsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- TAB 2: GLOBAL LEGITIMACY & BACKGROUND CHECK SCANNER -->
+    <section id="tab-verify" class="hidden max-w-2xl mx-auto">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-7 shadow-xl">
+        <h2 class="text-xl font-bold mb-1">Worldwide Legitimacy & Background Check</h2>
+        <p class="text-slate-400 text-xs sm:text-sm mb-6">Open to athletes, clubs, creators, and brands in 195 countries. Screens credentials, authentic reach, brand solvency, and global background records.</p>
+
+        <form onsubmit="handleApplication(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Athlete / Team / Brand Name</label>
+              
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Region / Continent</label>
+              
+                <option value="India & South Asia">🇮🇳 India & South Asia</option>
+                <option value="North America">🇺🇸 North America</option>
+                <option value="Europe & UK">🇪🇺 Europe & UK</option>
+                <option value="Middle East">🇦🇪 Middle East (GCC)</option>
+                <option value="Asia-Pacific">🇸🇬 Asia-Pacific</option>
+                <option value="Latin America">🇧🇷 Latin America</option>
+                <option value="Africa">🇿🇦 Africa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Role</label>
+              
+                <option value="SEEKING_SPONSOR">Talent Seeking Sponsor</option>
+                <option value="OFFERING_SPONSORSHIP">Brand Offering Sponsor</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Category</label>
+              
+                <option value="Sports & Athletes">⚽ Sports & Athletes</option>
+                <option value="Esports & Gaming">🎮 Esports & Gaming</option>
+                <option value="Music & Arts">🎸 Music, Film & Arts</option>
+                <option value="Motorsports & Adventure">🏎️ Motorsports & Adventure</option>
+                <option value="Creators & Tech">🎥 Creators & Passion Projects</option>
+              </select>
+            </div>
+            <div>
